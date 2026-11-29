@@ -1,50 +1,97 @@
-1) the fork system call creates a new process by duplicating the calling process
+Operating Systems Lab 5 Answers and Code Explanation
+
+Exercise 1 Process Creation Using fork()
+
+The fork() system call creates a new process by duplicating the calling process
+
 The parent process receives the child's PID
+
 The child process receives 0
-If fork() returns a negative value, the process creation failed
+
+If fork() returns a negative value process creation has failed
+
 getpid() returns the PID of the current process
-The program creates a parent and a child process, then prints the PID of each one
-2 )The command sleep 300 & starts a process that waits for 300 seconds in the background.
-The ampersand (&) allows the terminal to continue accepting commands while the process is running.
-The jobs command displays background and stopped jobs associated with the current shell.
-3  )he command ps aux | grep sleep searches for processes containing the word sleep.
 
-The kill PID command sends a termination signal to the process with the specified PID.
-The process can be checked again using ps aux | grep sleep.
- 4: Pausing and Resuming a Process
-The command kill -STOP PID pauses a running process.
-The command kill -CONT PID resumes a paused process.
-The jobs command can be used to check the job status.
-Exercise 5: Linking Multiple C Files
+The program creates two processes a parent and a child Each process executes its own branch of the if statement and prints its PID
 
-The program uses two source files:
 
-file1.c contains the hello() function.
+Exercise 2 Running a Process in the Background
 
-file2.c contains the main() function, which calls hello().
+The command sleep 300 & starts a process that waits for 300 seconds in the background
 
-The command gcc file1.c file2.c -o output_program compiles and links both files into one executable program.
+The ampersand symbol allows the terminal to continue accepting commands while the process is running
 
-The Linker combines object files and resolves references between functions and other program components.
+The jobs command displays background and stopped jobs associated with the current shell
 
-After modifying file1.c and compiling again, the output changed to "Hello from modified file1!".
+The jobs -l command also displays the PID of each job
 
-This demonstrates that the executable must be rebuilt to include the updated code.
 
-Exercise 6: Loader and Shared Libraries
+Exercise 3 Finding and Terminating a Process
 
-The simple_program.c file prints a message to the screen.
+The command ps aux displays information about running processes
 
-The command gcc simple_program.c -o simple_program compiles the source file.
+The command grep sleep filters the output and searches for processes containing the word sleep
 
-The command ldd simple_program displays the shared libraries required by the executable.
+The command kill PID sends a termination signal SIGTERM to the process with the specified PID
 
-The output includes:
+The process can be checked again using ps aux | grep sleep or jobs -l to verify that it has terminated
 
-linux-vdso.so.1: A virtual shared object provided by the Linux kernel.
 
-libc.so.6: The C standard library, which provides functions such as printf().
+Exercise 4 Pausing and Resuming a Process
 
-ld-linux-x86-64.so.2: The dynamic linker/loader.
+The command kill -STOP PID sends a SIGSTOP signal to pause a running process
 
-The Loader loads the executable and its required shared libraries into memory and prepares the program for execution.
+The command kill -CONT PID sends a SIGCONT signal to resume a paused process
+
+The jobs command can be used to check whether the process is running or stopped
+
+
+Exercise 5 Linking Multiple C Files
+
+The program uses two source files
+
+file1.c contains the hello() function which prints a message
+
+file2.c contains the main() function which calls hello() and returns 0
+
+The command gcc file1.c file2.c -o output_program compiles and links both source files into one executable program
+
+The Linker combines object files and resolves references between functions and other program components
+
+After modifying file1.c and compiling again the output changed to Hello from modified file1!
+
+This demonstrates that the executable must be rebuilt to include updated source code
+
+
+Exercise 6 Loader and Shared Libraries
+
+The simple_program.c file contains the main() function which prints a message to the screen using printf()
+
+The command gcc simple_program.c -o simple_program compiles the source file and creates an executable
+
+The command ldd simple_program displays the shared libraries required by the executable
+
+The output includes
+
+linux-vdso.so.1 A virtual shared object provided by the Linux kernel
+
+libc.so.6 The C standard library which provides functions such as printf()
+
+ld-linux-x86-64.so.2 The dynamic linker and loader
+
+The Loader loads the executable and its required shared libraries into memory and prepares the program for execution
+
+
+Makefile Explanation
+
+The Makefile automates the compilation of all C programs in the project
+
+The all target builds process_creation output_program and simple_program
+
+Each target specifies its source file dependencies and the GCC command needed to compile it
+
+The clean target removes the generated executable files
+
+The make command builds all programs without requiring separate compilation commands
+
+The make clean command removes the generated executables while keeping the source files unchanged
